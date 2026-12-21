@@ -82,6 +82,26 @@ def fetch_news():
             items.append(f"- {e.title}: {summary} (source: {source})")
     return items
 
+def ask_gemini(prompt, config=None):
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+    error = None
+    for attempt in range(3):
+        try:
+            r = requests.post(url, timeout=180, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+                              json={"contents": [{"parts": [{"text": prompt}]}],
+                                    "generationConfig": config or {}})
+            if r.ok:
+                break
+            error = r.text[:300]
+        except requests.RequestException as e:
+            error = str(e)
+        print("Gemini attempt failed:", error)
+        time.sleep(30)
+    else:
+        raise RuntimeError(f"Gemini error: {error}")
+    parts = r.json()["candidates"][0]["content"]["parts"]
+    return "".join(p.get("text", "") for p in parts)
+
 def post_current_affairs():
     news = fetch_news()
     if not news:
@@ -99,23 +119,10 @@ After that, 3 MCQs with options A-D based on those points, then an Answer Key.
 
 NEWS:
 """ + "\n".join(news)
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
-    error = None
-    for attempt in range(3):
-        try:
-            r = requests.post(url, timeout=180, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
-                              json={"contents": [{"parts": [{"text": prompt}]}]})
-            if r.ok:
-                break
-            error = r.text[:300]
-        except requests.RequestException as e:
-            error = str(e)
-        print("Gemini attempt failed:", error)
-        time.sleep(30)
-    else:
-        raise RuntimeError(f"Gemini error: {error}")
-    parts = r.json()["candidates"][0]["content"]["parts"]
-    send(f"CURRENT AFFAIRS - {datetime.now(IST):%d %b %Y}\n\n" + "".join(p.get("text", "") for p in parts))
+    text = ask_gemini(prompt)
+    with open("quiz.txt", "w", encoding="utf-8") as f:
+        f.write(text)
+    send(f"CURRENT AFFAIRS - {datetime.now(IST):%d %b %Y}\n\n" + text)
 
 if __name__ == "__main__":
     failed = False
