@@ -1,4 +1,4 @@
-import os, sys, json, time, calendar
+import os, re, sys, json, time, calendar
 from datetime import datetime, timedelta, timezone
 import requests, feedparser
 from bs4 import BeautifulSoup
@@ -14,6 +14,9 @@ FEEDS = [
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 LANGUAGE = os.getenv("BOT_LANGUAGE", "English")
 SEEN = "seen.json"
+# Only jobs from these recruiters are posted. Add more names separated by |
+BOARDS = re.compile(r"PPSC|SSSB|Punjab Public Service|Punjab Police|PSPCL|PSTCL|District.*Court|"
+                    r"Sessions Judge|High Court|School Edu|Punjab.*(Revenue|Cooperative|Mandi)", re.I)
 
 def send(text):
     url = f"https://api.telegram.org/bot{os.environ['BOT_TOKEN']}/sendMessage"
@@ -50,7 +53,7 @@ def post_jobs():
     if not jobs:
         raise RuntimeError("No jobs parsed: site layout changed or request blocked")
     seen = json.load(open(SEEN)) if os.path.exists(SEEN) else []
-    new = [j for j in jobs if j["link"] not in seen]
+    new = [j for j in jobs if j["link"] not in seen and BOARDS.search(j["board"])]
     if not new:
         return
     send(f"PUNJAB GOVT JOBS - {datetime.now(IST):%d %b %Y}\nNew: {len(new)}")
@@ -84,14 +87,15 @@ def post_current_affairs():
     if not news:
         raise RuntimeError("No news fetched")
     prompt = f"""You prepare current affairs for Punjab exams (PPSC, PSSSB, Punjab Police).
-From the NEWS below pick up to 10 exam-relevant items. Punjab first, then national/international.
-Include schemes, appointments, awards, sports, reports, economy. Skip crime, gossip and party politics.
+From the NEWS below pick at most 5 items that are very likely to be asked in an exam. Punjab first, then national/international.
+Include schemes, appointments, awards, sports, reports, economy. Skip crime, gossip, party politics and routine announcements.
+If fewer than 5 matter, send fewer. No introduction or closing lines.
 Use ONLY facts in NEWS. Never add names, dates or numbers from memory.
 Format, plain text without markdown, in {LANGUAGE}:
 1. Headline
    2 short exam points
    Source: publisher name
-After that, 5 MCQs with options A-D based on those points, then an Answer Key.
+After that, 3 MCQs with options A-D based on those points, then an Answer Key.
 
 NEWS:
 """ + "\n".join(news)
