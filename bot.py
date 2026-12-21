@@ -7,11 +7,11 @@ IST = timezone(timedelta(hours=5, minutes=30))
 UA = {"User-Agent": "Mozilla/5.0 (PunjabExamBot)"}
 JOBS_URL = "https://www.freejobalert.com/punjab-government-jobs/"
 FEEDS = [
-    "https://indianexpress.com/section/cities/chandigarh/feed/",
-    "https://indianexpress.com/section/india/feed/",
+    "https://news.google.com/rss/search?q=Punjab+government+when:1d&hl=en-IN&gl=IN&ceid=IN:en",
+    "https://news.google.com/rss/search?q=India+scheme+OR+appointment+OR+award+OR+report+when:1d&hl=en-IN&gl=IN&ceid=IN:en",
     "https://www.thehindu.com/news/national/feeder/default.rss",
 ]
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 LANGUAGE = os.getenv("BOT_LANGUAGE", "English")
 SEEN = "seen.json"
 
@@ -75,7 +75,8 @@ def fetch_news():
                  if e.get("published_parsed") and calendar.timegm(e.published_parsed) > since]
         for e in fresh[:25]:
             summary = BeautifulSoup(e.get("summary", ""), "html.parser").get_text(" ")[:400]
-            items.append(f"- {e.title}: {summary} ({e.link})")
+            source = e.get("source", {}).get("title", "The Hindu")
+            items.append(f"- {e.title}: {summary} (source: {source})")
     return items
 
 def post_current_affairs():
@@ -89,20 +90,26 @@ Use ONLY facts in NEWS. Never add names, dates or numbers from memory.
 Format, plain text without markdown, in {LANGUAGE}:
 1. Headline
    2 short exam points
-   Source: link
+   Source: publisher name
 After that, 5 MCQs with options A-D based on those points, then an Answer Key.
 
 NEWS:
 """ + "\n".join(news)
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+    error = None
     for attempt in range(3):
-        r = requests.post(url, timeout=180, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
-                          json={"contents": [{"parts": [{"text": prompt}]}]})
-        if r.ok:
-            break
+        try:
+            r = requests.post(url, timeout=180, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+                              json={"contents": [{"parts": [{"text": prompt}]}]})
+            if r.ok:
+                break
+            error = r.text[:300]
+        except requests.RequestException as e:
+            error = str(e)
+        print("Gemini attempt failed:", error)
         time.sleep(30)
-    if not r.ok:
-        raise RuntimeError(f"Gemini error: {r.text[:300]}")
+    else:
+        raise RuntimeError(f"Gemini error: {error}")
     parts = r.json()["candidates"][0]["content"]["parts"]
     send(f"CURRENT AFFAIRS - {datetime.now(IST):%d %b %Y}\n\n" + "".join(p.get("text", "") for p in parts))
 
