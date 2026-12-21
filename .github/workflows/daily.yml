@@ -20,6 +20,22 @@ jobs:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Make Instagram image
+        id: image
+        if: ${{ !cancelled() && hashFiles('quiz.txt') != '' }}
+        run: |
+          python insta.py
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add post.jpg
+          git diff --cached --quiet || (git commit -m "daily image" && git push)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Post to Instagram
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        run: python insta.py post
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
       - name: Save seen jobs
         if: always()
         run: |
