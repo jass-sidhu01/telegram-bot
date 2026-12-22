@@ -2,7 +2,7 @@
 name: daily-post
 on:
   schedule:
-    - cron: "30 2 * * *"   # 8:00 AM IST
+    - cron: "30 12 * * *"  # 6:00 PM IST
   workflow_dispatch:
 permissions:
   contents: write

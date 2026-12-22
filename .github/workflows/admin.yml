@@ -1,0 +1,30 @@
+name: admin-chat
+on:
+  schedule:
+    - cron: "0 2 * * *"     # 7:30 AM IST: MCQ post
+    - cron: "45 12 * * *"   # 6:15 PM IST: list of today's updates
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: admin-chat
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python admin.py
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ADMIN_ID: ${{ secrets.ADMIN_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
