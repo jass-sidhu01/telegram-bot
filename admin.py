@@ -41,8 +41,8 @@ def todays_updates():
 
 POSTER_RULES = f"""You design Instagram posters for students preparing for Punjab exams (PPSC, PSSSB, Punjab Police).
 Write in {LANGUAGE}. Use ONLY facts given in the request. Never invent numbers, dates, vacancies, fees or cut-offs.
-If the request needs facts you were not given (for example cut-off figures), return only
-{{"need": "one short question asking the admin for the missing facts"}}.
+If the request, or a change asked for, needs facts you were not given (a date, cut-off figures, number of posts),
+return only {{"need": "one short question asking the admin for exactly those facts"}}. Never leave a change undone silently.
 Otherwise return JSON with these keys:
 "type": "update" for exam notices and news, "cutoff" for expected cut-off tables, "tips" for study tips and guides.
 "tag": short label of at most 3 words, for example "New vacancy" or "Admit card".
@@ -114,12 +114,20 @@ def show_draft(state, post, request):
     tell("Tap OK to post on Instagram. Tap a suggestion or type any change you want.", keys)
     return {**state, "stage": "draft", "request": request, "post": post}
 
+def same(a, b):
+    drop = ("caption", "suggestions")
+    return {k: v for k, v in a.items() if k not in drop} == {k: v for k, v in b.items() if k not in drop}
+
 def draft(state, request, current=None, change=""):
     tell("Making the poster...", [["Cancel"]])
     post = make_post(request, current, change)
     if post.get("need"):
         tell(post["need"], [["Cancel"]])
-        return {**state, "stage": "topic"}
+        return {**state, "stage": "more", "request": request, "post": current}
+    if current and same(post, current):
+        tell("The poster did not change. Please say exactly what to change, for example the new title or the extra points.",
+             [["\u2705 OK"], ["Cancel"]])
+        return {**state, "stage": "draft", "request": request, "post": current}
     return show_draft(state, post, request)
 
 def handle(state, text):
@@ -147,6 +155,9 @@ def handle(state, text):
         return draft(state, f"{item['title']}. {item['details']}")
     if stage == "topic":
         return draft(state, text)
+    if stage == "more":
+        request = state["request"] + "\nExtra details from the admin: " + text
+        return draft(state, request, state.get("post"), "Add the extra details given in the request")
     if stage == "draft":
         return draft(state, state["request"], state["post"], text)
     tell("Please choose an option.")
