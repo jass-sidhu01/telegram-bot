@@ -1,9 +1,10 @@
-import os, sys, json, time, subprocess
+import os, re, sys, json, time, subprocess
 from datetime import datetime
 import requests
 from PIL import Image, ImageDraw
 from bot import ask_gemini, send, fetch_news, IST, LANGUAGE
-from insta import api, account, font, wrap
+from insta import api, account
+import poster
 
 STATE = "state.json"
 JSON = {"responseMimeType": "application/json"}
@@ -15,8 +16,11 @@ def tg(method, files=None, **data):
         raise RuntimeError(f"Telegram error: {r.text}")
     return r.json()["result"]
 
-def tell(text):
-    tg("sendMessage", chat_id=os.environ["ADMIN_ID"].strip(), text=text[:4096])
+MENU = [["Today's updates", "Custom post"]]
+
+def tell(text, keys=MENU):
+    markup = json.dumps({"keyboard": [[{"text": k} for k in row] for row in keys], "resize_keyboard": True})
+    tg("sendMessage", chat_id=os.environ["ADMIN_ID"].strip(), text=text[:4096], reply_markup=markup)
 
 def morning_mcq():
     text = ask_gemini(
@@ -34,39 +38,31 @@ def todays_updates():
         + "\n".join(fetch_news()), JSON)
     return json.loads(reply)[:5]
 
-def make_post(update, change=""):
-    post = json.loads(ask_gemini(
-        "Make an Instagram post about this exam update. Use only the facts given. "
-        f'Write in {LANGUAGE}. Return JSON: {{"title": "under 80 characters", '
-        '"points": ["3 points, each under 110 characters"], "caption": "2 short lines and 5 hashtags"}\n'
-        f"UPDATE: {json.dumps(update)}" + (f"\nChange requested: {change}" if change else ""), JSON))
-    draw_image(post)
-    return post
+POSTER_RULES = f"""You design Instagram posters for students preparing for Punjab exams (PPSC, PSSSB, Punjab Police).
+Write in {LANGUAGE}. Use ONLY facts given in the request. Never invent numbers, dates, vacancies, fees or cut-offs.
+If the request needs facts you were not given (for example cut-off figures), return only
+{{"need": "one short question asking the admin for the missing facts"}}.
+Otherwise return JSON with these keys:
+"type": "update" for exam notices and news, "cutoff" for expected cut-off tables, "tips" for study tips and guides.
+"tag": short label of at most 3 words, for example "New vacancy" or "Admit card".
+"title": at most 70 characters.
+type update: "facts": up to 4 objects {{"label": "...", "value": "..."}} such as Posts, Last date, Qualification (only given facts),
+  and "points": 2 to 4 short sentences.
+type cutoff: "rows": up to 8 objects {{"category": "...", "marks": "..."}} using only the figures given, and "note": "Expected figures only. Not official."
+type tips: "points": 3 to 5 short sentences.
+For every type: "caption": two short lines and 5 hashtags, and "suggestions": 3 short ideas (under 30 characters each)
+for improving the poster, written as instructions, for example "Add last date" or "Make it shorter"."""
 
-def draw_image(post, path="update.jpg"):
-    for size in range(52, 23, -4):
-        img = Image.new("RGB", (1080, 1350), "#171142")
-        d = ImageDraw.Draw(img)
-        d.text((540, 100), "PUNJAB EXAMS DAILY", font=font(52), fill="#ffb53a", anchor="mm")
-        d.text((540, 180), "TODAY'S UPDATE", font=font(32), fill="#ffffff", anchor="mm")
-        y, big = 270, size + 8
-        for line in wrap(d, post["title"], font(big), 920):
-            d.text((80, y), line, font=font(big), fill="#ffb53a")
-            y += big * 1.35
-        y += 40
-        for point in post["points"]:
-            lines = wrap(d, point, font(size), 840)
-            h = len(lines) * size * 1.35 + 48
-            d.rounded_rectangle((70, y, 1010, y + h), radius=28, fill="#2e2474")
-            for i, line in enumerate(lines):
-                d.text((110, y + 24 + i * size * 1.35), line, font=font(size), fill="#ffffff")
-            y += h + 28
-        if y <= 1220:
-            break
-    else:
-        raise RuntimeError("Text too long for the image")
-    d.text((540, 1290), "Daily updates: link in bio", font=font(34), fill="#ffffff", anchor="mm")
-    img.save(path, quality=92)
+def make_post(request, current=None, change=""):
+    prompt = POSTER_RULES + f"\nREQUEST: {request}"
+    if current:
+        prompt += f"\nCURRENT POSTER: {json.dumps(current, ensure_ascii=False)}\nChange it as asked: {change}"
+    post = json.loads(ask_gemini(prompt, JSON))
+    if post.get("need"):
+        return post
+    post["suggestions"] = [str(x)[:40] for x in post.get("suggestions", [])][:3]
+    poster.render(post)
+    return post
 
 def git(*args):
     return subprocess.check_output(["git", *args], text=True).strip()
@@ -105,37 +101,54 @@ def save(state):
 
 def send_list():
     updates = todays_updates()
+    keys = [[str(i) for i in range(1, len(updates) + 1)], ["Cancel"]]
     tell("Today's updates:\n\n" + "\n".join(f"{i}. {u['title']}" for i, u in enumerate(updates, 1))
-         + "\n\nReply with a number whenever you are ready. I will make the Instagram post.")
-    save({"stage": "list", "updates": updates})
+         + "\n\nTap a number and I will make a poster.", keys)
+    return {"stage": "list", "updates": updates}
 
-def draft(state, chosen, change):
-    tell("Making the post...")
-    post = make_post(chosen, change)
+def show_draft(state, post, request):
     with open("update.jpg", "rb") as photo:
         tg("sendPhoto", files={"photo": photo}, chat_id=admin_id(), caption=post["caption"][:1000])
-    tell("Reply 'ok' to post on Instagram, tell me what to change, or send another number.")
-    return {**state, "stage": "draft", "chosen": chosen, "post": post}
+    keys = [["\u2705 OK"]] + [[x] for x in post["suggestions"]] + [["Cancel"]]
+    tell("Tap OK to post on Instagram. Tap a suggestion or type any change you want.", keys)
+    return {**state, "stage": "draft", "request": request, "post": post}
+
+def draft(state, request, current=None, change=""):
+    tell("Making the poster...", [["Cancel"]])
+    post = make_post(request, current, change)
+    if post.get("need"):
+        tell(post["need"], [["Cancel"]])
+        return {**state, "stage": "topic"}
+    return show_draft(state, post, request)
 
 def handle(state, text):
     stage = state.get("stage")
-    if stage == "draft" and text.lower() in ("ok", "okay", "yes", "post", "haan"):
-        draw_image(state["post"])
+    word = re.sub(r"[^a-z0-9]", "", text.lower())
+    if word in ("start", "menu", "hi", "hello"):
+        tell("What would you like to do?")
+        return {"stage": "none"} if stage not in ("list", "draft") else state
+    if word == "cancel":
+        tell("Cancelled.")
+        return {"stage": "none"}
+    if word in ("todaysupdates", "updates"):
+        return send_list()
+    if word in ("custompost", "custom"):
+        tell("Send the topic and every detail you want on the poster. For example: PSSSB Clerk exam, "
+             "6000 posts, last date 15 January. For a cut-off poster, send the figures too.", [["Cancel"]])
+        return {"stage": "topic"}
+    if stage == "draft" and word in ("ok", "okay", "okk", "yes", "post", "haan", "ha"):
+        poster.render(state["post"])
         publish(state["post"]["caption"])
         tell("Posted to Instagram successfully \u2705")
         return {"stage": "none"}
-    if stage in ("list", "draft") and text.isdigit():
-        updates = state["updates"]
-        if not 1 <= int(text) <= len(updates):
-            tell(f"Please reply with a number from 1 to {len(updates)}.")
-            return state
-        return draft(state, updates[int(text) - 1], "")
+    if stage == "list" and text.isdigit() and 1 <= int(text) <= len(state["updates"]):
+        item = state["updates"][int(text) - 1]
+        return draft(state, f"{item['title']}. {item['details']}")
+    if stage == "topic":
+        return draft(state, text)
     if stage == "draft":
-        return draft(state, state["chosen"], text)
-    if stage == "list":
-        tell("Please reply with the number of the update you want to post.")
-    else:
-        tell("No update is waiting. The new list arrives every evening.")
+        return draft(state, state["request"], state["post"], text)
+    tell("Please choose an option.")
     return state
 
 def poll():
@@ -148,10 +161,10 @@ def poll():
         mine = str(message.get("chat", {}).get("id")) == admin_id()
         # Mark it as read first, so one message can never post twice
         tg("getUpdates", offset=update["update_id"] + 1, timeout=0)
-        if not (mine and text) or text.startswith("/"):
+        if not (mine and text):
             continue
         try:
-            state = handle(state, text)
+            state = handle(state, text.lstrip("/"))
             save(state)
         except Exception as e:
             print("Failed:", e)
@@ -171,4 +184,4 @@ if __name__ == "__main__":
     if slot == "poll":
         poll()
     else:
-        notify_failure(morning_mcq if slot == "morning" else send_list)
+        notify_failure(morning_mcq if slot == "morning" else lambda: save(send_list()))
