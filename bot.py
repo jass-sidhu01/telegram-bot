@@ -14,6 +14,12 @@ FEEDS = [
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 LANGUAGE = os.getenv("BOT_LANGUAGE", "English")
 SEEN = "seen.json"
+
+def archive(kind, text):
+    """Keep every day's posts, so the weekly PDF can be built from them."""
+    os.makedirs("archive", exist_ok=True)
+    with open(f"archive/{datetime.now(IST):%Y-%m-%d}-{kind}.txt", "w", encoding="utf-8") as f:
+        f.write(text)
 # Only jobs from these recruiters are posted. Add more names separated by |
 BOARDS = re.compile(r"PPSC|SSSB|Punjab Public Service|Punjab Police|PSPCL|PSTCL|District.*Court|"
                     r"Sessions Judge|High Court|School Edu|Punjab.*(Revenue|Cooperative|Mandi)", re.I)
@@ -122,6 +128,7 @@ NEWS:
     text = ask_gemini(prompt)
     with open("quiz.txt", "w", encoding="utf-8") as f:
         f.write(text)
+    archive("ca", text)
     send(f"CURRENT AFFAIRS - {datetime.now(IST):%d %b %Y}\n\n" + text)
 
 if __name__ == "__main__":

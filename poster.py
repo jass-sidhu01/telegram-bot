@@ -44,10 +44,8 @@ def background(theme):
 
 def header(img, d, theme):
     try:
-        logo = Image.open("logo-mark.png").convert("RGB").resize((132, 132), Image.LANCZOS)
-        m = Image.new("L", (132, 132), 0)
-        ImageDraw.Draw(m).ellipse((0, 0, 131, 131), fill=255)
-        img.paste(logo, (56, 46), m)
+        logo = Image.open("logo-mark.png").convert("RGBA").resize((132, 132), Image.LANCZOS)
+        img.paste(logo, (56, 46), logo)
     except OSError:
         pass
     d.text((214, 84), "PUNJAB EXAMS DAILY", font=font(42), fill=WHITE, anchor="lm")

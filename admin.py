@@ -2,7 +2,7 @@ import os, re, sys, json, time, subprocess
 from datetime import datetime
 import requests
 from PIL import Image, ImageDraw
-from bot import ask_gemini, send, fetch_news, IST, LANGUAGE
+from bot import ask_gemini, send, fetch_news, archive, IST, LANGUAGE
 from insta import api, account
 import poster
 
@@ -28,6 +28,7 @@ def morning_mcq():
         "rotating daily between Punjab history, geography, polity, culture, Punjabi grammar and reasoning. "
         f"Write 5 MCQs on it with options A-D, then an Answer Key. Use only well established facts. "
         f"Plain text without markdown, in {LANGUAGE}, under 2500 characters. Start with the topic name.")
+    archive("mcq", text.strip())
     send(f"MORNING MCQ - {datetime.now(IST):%d %b %Y}\n\n{text.strip()}")
 
 def todays_updates():

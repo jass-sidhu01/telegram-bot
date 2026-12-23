@@ -30,5 +30,5 @@ jobs:
         run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state.json
+          git add state.json archive
           git diff --cached --quiet || (git commit -m "update state" && git pull --rebase --autostash && git push)
