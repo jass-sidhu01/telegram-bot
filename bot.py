@@ -15,6 +15,13 @@ MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 LANGUAGE = os.getenv("BOT_LANGUAGE", "English")
 SEEN = "seen.json"
 
+def archive_image(src, kind):
+    os.makedirs("archive", exist_ok=True)
+    dest = f"archive/{datetime.now(IST):%Y-%m-%d-%H%M%S}-{kind}.jpg"
+    with open(src, "rb") as a, open(dest, "wb") as f:
+        f.write(a.read())
+    return dest
+
 def archive(kind, text):
     """Keep every day's posts, so the weekly PDF can be built from them."""
     os.makedirs("archive", exist_ok=True)

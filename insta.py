@@ -100,3 +100,5 @@ if __name__ == "__main__":
         publish()
     else:
         make_image(get_question())
+        from bot import archive_image
+        archive_image("post.jpg", "quiz")

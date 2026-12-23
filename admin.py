@@ -2,7 +2,7 @@ import os, re, sys, json, time, subprocess
 from datetime import datetime
 import requests
 from PIL import Image, ImageDraw
-from bot import ask_gemini, send, fetch_news, archive, IST, LANGUAGE
+from bot import ask_gemini, send, fetch_news, archive, archive_image, IST, LANGUAGE
 from insta import api, account
 import poster
 
@@ -71,7 +71,7 @@ def git(*args):
 def publish(caption):
     git("config", "user.name", "bot")
     git("config", "user.email", "bot@users.noreply.github.com")
-    git("add", "update.jpg")
+    git("add", "update.jpg", archive_image("update.jpg", "poster"))
     git("commit", "--allow-empty", "-m", "update image")
     git("pull", "--rebase", "--autostash")
     git("push")
