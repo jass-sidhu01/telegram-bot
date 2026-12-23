@@ -2,9 +2,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1350
 THEMES = {
-    "update": dict(top=(58, 31, 184), bottom=(13, 10, 46), accent=(255, 181, 58), tag="NEW UPDATE"),
-    "cutoff": dict(top=(11, 93, 107), bottom=(6, 26, 36), accent=(126, 240, 212), tag="EXPECTED CUT-OFF"),
-    "tips": dict(top=(122, 31, 110), bottom=(26, 10, 38), accent=(255, 209, 102), tag="STUDY TIP"),
+    "update": dict(top=(74, 34, 130), bottom=(26, 10, 48), accent=(255, 168, 28), tag="NEW UPDATE"),
+    "cutoff": dict(top=(58, 28, 112), bottom=(20, 8, 40), accent=(255, 205, 90), tag="EXPECTED CUT-OFF"),
+    "tips": dict(top=(96, 36, 120), bottom=(30, 10, 44), accent=(255, 140, 50), tag="STUDY TIP"),
 }
 WHITE = (255, 255, 255)
 
@@ -44,14 +44,14 @@ def background(theme):
 
 def header(img, d, theme):
     try:
-        logo = Image.open("logo-mark.png").convert("RGB").resize((120, 120))
-        m = Image.new("L", (120, 120), 0)
-        ImageDraw.Draw(m).rounded_rectangle((0, 0, 119, 119), radius=34, fill=255)
-        img.paste(logo, (60, 52), m)
+        logo = Image.open("logo-mark.png").convert("RGB").resize((132, 132), Image.LANCZOS)
+        m = Image.new("L", (132, 132), 0)
+        ImageDraw.Draw(m).ellipse((0, 0, 131, 131), fill=255)
+        img.paste(logo, (56, 46), m)
     except OSError:
         pass
-    d.text((205, 84), "PUNJAB EXAMS DAILY", font=font(42), fill=WHITE, anchor="lm")
-    d.text((205, 134), "PPSC  |  PSSSB  |  PUNJAB POLICE", font=regular(25), fill=theme["accent"], anchor="lm")
+    d.text((214, 84), "PUNJAB EXAMS DAILY", font=font(42), fill=WHITE, anchor="lm")
+    d.text((214, 134), "PPSC  |  PSSSB  |  PUNJAB POLICE", font=regular(25), fill=theme["accent"], anchor="lm")
     d.line([(60, 202), (W - 60, 202)], fill=mix(theme["accent"], theme["bottom"], 0.6), width=3)
 
 def footer(d, theme, extra=""):
