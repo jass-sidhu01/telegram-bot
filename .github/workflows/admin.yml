@@ -1,8 +1,5 @@
 name: admin-chat
 on:
-  schedule:
-    - cron: "11 2 * * *"    # about 7:40 AM IST: MCQ post
-    - cron: "41 12 * * *"   # about 6:15 PM IST: list of updates
   workflow_dispatch:
 permissions:
   contents: write

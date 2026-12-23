@@ -1,8 +1,6 @@
 
 name: daily-post
 on:
-  schedule:
-    - cron: "13 12 * * *"  # about 5:45 PM IST
   workflow_dispatch:
 permissions:
   contents: write
