@@ -152,25 +152,32 @@ def handle(state, text):
     tell("Please choose an option.")
     return state
 
+POLL_SECONDS = 240
+
 def poll():
-    """Handle every message the admin sent since the last check. There is no time limit."""
+    """Answer the admin's messages. Stay online for a few minutes, so replies come within seconds."""
     state = load()
-    for update in tg("getUpdates", timeout=0):
-        message = update.get("message", {})
-        text = message.get("text", "").strip()
-        # Only the admin's private chat can control the bot
-        mine = str(message.get("chat", {}).get("id")) == admin_id()
-        # Mark it as read first, so one message can never post twice
-        tg("getUpdates", offset=update["update_id"] + 1, timeout=0)
-        if not (mine and text):
-            continue
-        try:
-            state = handle(state, text.lstrip("/"))
-            save(state)
-        except Exception as e:
-            print("Failed:", e)
-            reason = f" ({e})" if isinstance(e, RuntimeError) else ""
-            tell(f"That did not work{reason}. Your draft is kept. Please send your message again.")
+    deadline = time.time() + POLL_SECONDS
+    while True:
+        wait = max(0, min(25, int(deadline - time.time())))
+        for update in tg("getUpdates", timeout=wait):
+            message = update.get("message", {})
+            text = message.get("text", "").strip()
+            # Only the admin's private chat can control the bot
+            mine = str(message.get("chat", {}).get("id")) == admin_id()
+            # Mark it as read first, so one message can never post twice
+            tg("getUpdates", offset=update["update_id"] + 1, timeout=0)
+            if not (mine and text):
+                continue
+            try:
+                state = handle(state, text.lstrip("/"))
+                save(state)
+            except Exception as e:
+                print("Failed:", e)
+                reason = f" ({e})" if isinstance(e, RuntimeError) else ""
+                tell(f"That did not work{reason}. Your draft is kept. Please send your message again.")
+        if time.time() >= deadline:
+            break
 
 def notify_failure(job):
     try:
