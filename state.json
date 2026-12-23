@@ -1,5 +1,5 @@
 {
- "stage": "list",
+ "stage": "draft",
  "updates": [
   {
    "title": "Punjab Master Cadre Recruitment 2026",
@@ -21,5 +21,18 @@
    "title": "Schools shut and timings revised due to cold spell",
    "details": "Schools were shut and timings revised across Bihar, UP, and Punjab due to a prevailing cold spell."
   }
- ]
+ ],
+ "chosen": {
+  "title": "Punjab Master Cadre Recruitment 2026",
+  "details": "The Punjab Master Cadre Recruitment 2026 features 5,051 posts with subject-wise vacancies announced."
+ },
+ "post": {
+  "title": "Punjab Master Cadre Recruitment 2026 Update",
+  "points": [
+   "Punjab Master Cadre Recruitment 2026 features 5,051 posts.",
+   "Subject-wise vacancies have been officially announced.",
+   "Check out the latest details regarding this recruitment."
+  ],
+  "caption": "Check out the latest updates for Punjab Master Cadre Recruitment 2026.\nStay tuned for more details and subject-wise vacancies.\n#PunjabMasterCadre #Recruitment2026 #GovernmentJobs #ExamUpdate #PunjabJobs"
+ }
 }
