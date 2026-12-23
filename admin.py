@@ -11,7 +11,19 @@ JSON = {"responseMimeType": "application/json"}
 
 def tg(method, files=None, **data):
     url = f"https://api.telegram.org/bot{os.environ['BOT_TOKEN']}/{method}"
-    r = requests.post(url, data=data, files=files, timeout=70)
+    for attempt in range(3):
+        try:
+            if files:
+                for f in files.values():
+                    f.seek(0)
+            r = requests.post(url, data=data, files=files, timeout=70)
+            break
+        except requests.RequestException as e:
+            # Telegram sometimes drops a connection. Try again instead of failing the whole run.
+            print("Telegram connection problem:", type(e).__name__)
+            if attempt == 2:
+                raise
+            time.sleep(3)
     if not r.ok:
         raise RuntimeError(f"Telegram error: {r.text}")
     return r.json()["result"]
@@ -171,7 +183,13 @@ def poll():
     deadline = time.time() + POLL_SECONDS
     while True:
         wait = max(0, min(25, int(deadline - time.time())))
-        for update in tg("getUpdates", timeout=wait):
+        try:
+            updates = tg("getUpdates", timeout=wait)
+        except requests.RequestException:
+            if time.time() >= deadline:
+                break
+            continue
+        for update in updates:
             message = update.get("message", {})
             text = message.get("text", "").strip()
             # Only the admin's private chat can control the bot
