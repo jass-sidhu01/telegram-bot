@@ -95,25 +95,27 @@ def fetch_news():
             items.append(f"- {e.title}: {summary} (source: {source})")
     return items
 
+# If one model is busy (503) or missing (404), the next one is tried straight away.
+MODELS = [MODEL, "gemini-3.5-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
+
 def ask_gemini(prompt, config=None):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
     error = None
-    for attempt in range(3):
-        try:
-            r = requests.post(url, timeout=180, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
-                              json={"contents": [{"parts": [{"text": prompt}]}],
-                                    "generationConfig": config or {}})
-            if r.ok:
-                break
-            error = r.text[:300]
-        except requests.RequestException as e:
-            error = str(e)
-        print("Gemini attempt failed:", error)
-        time.sleep(30)
-    else:
-        raise RuntimeError(f"Gemini error: {error}")
-    parts = r.json()["candidates"][0]["content"]["parts"]
-    return "".join(p.get("text", "") for p in parts)
+    for round_ in range(2):
+        for model in dict.fromkeys(MODELS):
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+            try:
+                r = requests.post(url, timeout=90, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+                                  json={"contents": [{"parts": [{"text": prompt}]}],
+                                        "generationConfig": config or {}})
+                if r.ok:
+                    parts = r.json()["candidates"][0]["content"]["parts"]
+                    return "".join(p.get("text", "") for p in parts)
+                error = f"{model}: {r.status_code} {r.text[:200]}"
+            except (requests.RequestException, KeyError, IndexError) as e:
+                error = f"{model}: {e}"
+            print("Gemini attempt failed:", error)
+        time.sleep(10)
+    raise RuntimeError(f"Gemini is busy, please try again in a minute. ({error[:80]})")
 
 def post_current_affairs():
     news = fetch_news()
