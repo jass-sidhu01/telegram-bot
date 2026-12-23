@@ -1,3 +1,25 @@
 {
- "stage": "none"
+ "stage": "list",
+ "updates": [
+  {
+   "title": "Punjab Healthcare Expansion and Treatment",
+   "details": "The Mann Government has established 1,245 clinics in Punjab and provides cashless treatment up to ₹10 lakh."
+  },
+  {
+   "title": "BBMB Cadre Recruitment in Punjab",
+   "details": "After 25 years, Punjab is set to recruit 2,458 personnel for the BBMB cadre, with 1,100 of them to be posted at Nangal."
+  },
+  {
+   "title": "Punjab Master Cadre Recruitment 2026",
+   "details": "The Punjab Master Cadre Recruitment 2026 features a total of 5,051 posts with subject-wise vacancies."
+  },
+  {
+   "title": "Ninth Mega Parent-Teacher Meeting in Punjab",
+   "details": "The Punjab government held its ninth mega parent-teacher meeting across 19,000 government schools."
+  },
+  {
+   "title": "Cultural Tribute Event at Punjab Lok Bhavan",
+   "details": "The Punjab Lok Bhavan paid tribute to the Sahibzadas through the play 'Sirhind Di Deewar'."
+  }
+ ]
 }
