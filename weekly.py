@@ -108,7 +108,7 @@ def glance_image(path="glance.jpg"):
     y = poster.tag_and_title(d, theme, "QUICK FACTS", "Punjab at a glance", 68)
     for i, (label, value) in enumerate(GLANCE):
         x, row = 60 + (i % 2) * 495, y + (i // 2) * 175
-        d.rounded_rectangle((x, row, x + 465, row + 150), radius=26, fill=poster.mix(theme["accent"], theme["bottom"], 0.82))
+        d.rounded_rectangle((x, row, x + 465, row + 150), radius=26, fill=poster.card(theme))
         d.text((x + 28, row + 30), label.upper(), font=poster.regular(26), fill=theme["accent"])
         f = poster.font(40)
         while d.textlength(value, font=f) > 410:

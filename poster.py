@@ -31,12 +31,16 @@ def wrap(d, text, f, width):
 def mix(a, b, t):
     return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
+def card(theme, strength=0.13):
+    """A slightly lighter purple than the background, for cards and table rows."""
+    return mix(theme["top"], WHITE, strength)
+
 def background(theme):
     img = Image.new("RGB", (W, H))
     d = ImageDraw.Draw(img)
     for y in range(H):
         d.line([(0, y), (W, y)], fill=mix(theme["top"], theme["bottom"], y / H))
-    glow = Image.new("RGB", (W, H), theme["accent"])
+    glow = Image.new("RGB", (W, H), mix(theme["top"], WHITE, 0.55))
     mask = Image.new("L", (W, H), 0)
     ImageDraw.Draw(mask).ellipse((W - 420, -300, W + 300, 420), fill=38)
     img.paste(glow, (0, 0), mask)
@@ -50,14 +54,14 @@ def header(img, d, theme):
         pass
     d.text((214, 84), "PUNJAB EXAMS DAILY", font=font(42), fill=WHITE, anchor="lm")
     d.text((214, 134), "PPSC  |  PSSSB  |  PUNJAB POLICE", font=regular(25), fill=theme["accent"], anchor="lm")
-    d.line([(60, 202), (W - 60, 202)], fill=mix(theme["accent"], theme["bottom"], 0.6), width=3)
+    d.line([(60, 202), (W - 60, 202)], fill=card(theme, 0.3), width=3)
 
 def footer(d, theme, extra=""):
     d.rounded_rectangle((60, 1238, W - 60, 1300), radius=31, fill=theme["accent"])
     d.text((W // 2, 1269), "Join our Telegram for daily updates  |  Link in bio", font=font(27),
            fill=theme["bottom"], anchor="mm")
     if extra:
-        d.text((W // 2, 1216), extra, font=regular(24), fill=mix(WHITE, theme["bottom"], 0.25), anchor="mm")
+        d.text((W // 2, 1216), extra, font=regular(24), fill=card(theme, 0.75), anchor="mm")
 
 def tag_and_title(d, theme, tag, title, size):
     f = font(30)
@@ -85,7 +89,7 @@ def body_update(d, theme, post, size, y):
             h = 26 + 18 + max(len(c[1]) for c in row) * size * 1.25 + 30
             for i, (label, lines) in enumerate(row):
                 x = 60 + i * (cw + gap)
-                d.rounded_rectangle((x, y, x + cw, y + h), radius=26, fill=mix(theme["accent"], theme["bottom"], 0.82))
+                d.rounded_rectangle((x, y, x + cw, y + h), radius=26, fill=card(theme))
                 d.text((x + 24, y + 22), label, font=regular(23), fill=theme["accent"])
                 for j, line in enumerate(lines):
                     d.text((x + 24, y + 56 + j * size * 1.25), line, font=font(size), fill=WHITE)
@@ -109,7 +113,7 @@ def body_cutoff(d, theme, post, size, y):
     d.text((split + 30, y + row_h / 2), "EXPECTED", font=font(size - 6), fill=theme["bottom"], anchor="lm")
     y += row_h + 10
     for i, row in enumerate(rows):
-        fill = mix(theme["accent"], theme["bottom"], 0.86 if i % 2 == 0 else 0.92)
+        fill = card(theme, 0.14 if i % 2 == 0 else 0.07)
         d.rounded_rectangle((x1, y, x2, y + row_h), radius=20, fill=fill)
         d.text((x1 + 30, y + row_h / 2), row["category"], font=font(size), fill=WHITE, anchor="lm")
         d.text((split + 30, y + row_h / 2), row["marks"], font=font(size), fill=theme["accent"], anchor="lm")
