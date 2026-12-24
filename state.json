@@ -1,3 +1,25 @@
 {
- "stage": "none"
+ "stage": "list",
+ "updates": [
+  {
+   "title": "Punjab & Haryana High Court stays AAP government schemes for women",
+   "details": "The Punjab & Haryana High Court has ordered an interim stay on the AAP government's financial assistance and flagship cash transfer schemes for women, specifically named 'Mawan Dhiyan Satkar Yojana' (or 'Mawan Dheeyan Satikar Yojana') and 'Photo Pao, Inaam Jitto' (or 'Video Pao Inaam Jitto', 'Photo Pao, Inam Jitto'), which had an outlay of Rs 12,000-crore. The court noted that the state was citing a financial crunch."
+  },
+  {
+   "title": "Amit Shah pledges drug-free Punjab by December 2029",
+   "details": "Amit Shah has pledged to make Punjab drug-free by December 2029."
+  },
+  {
+   "title": "Punjab Government approves 2,458 BBMB posts for recruitment",
+   "details": "The Punjab Government has approved the filling of 2,458 vacancies in the Bhakra Beas Management Board (BBMB), marking the resumption of recruitment after 25 years."
+  },
+  {
+   "title": "Punjab Government announces winter break for schools",
+   "details": "The Punjab Government has announced a winter break for all schools in the state."
+  },
+  {
+   "title": "Parents and teachers join hands across Punjab to boost learning",
+   "details": "18 lakh parents and teachers have joined hands across Punjab to boost learning ahead of exams."
+  }
+ ]
 }
