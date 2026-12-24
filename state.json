@@ -1,25 +1,3 @@
 {
- "stage": "list",
- "updates": [
-  {
-   "title": "India Records 38% Decline in TB Mortality and 94% Treatment Success Rate",
-   "details": "India Records 38% Decline in TB Mortality, 94% Treatment Success Rate: WHO Report"
-  },
-  {
-   "title": "PLI-auto scheme attracts Rs 52,806 crore investment and generates 77,755 jobs",
-   "details": "PLI-auto scheme attracts Rs 52,806 crore investment, generates 77,755 jobs"
-  },
-  {
-   "title": "UIDAI deactivates over 3 crore Aadhaar numbers of deceased persons",
-   "details": "UIDAI deactivates over 3 crore Aadhaar numbers of deceased persons: The deactivated Aadhaar numbers will never be assigned to any other individual to prevent potential identity fraud and unauthorised use of Aadhaar credentials to access welfare benefits and other services."
-  },
-  {
-   "title": "Green energy scheme a big push for 900 GW non-fossil capacity by 2035",
-   "details": "Green energy scheme ‘big push’ towards achieving 900 GW non-fossil capacity by 2035: PM Modi"
-  },
-  {
-   "title": "India tech funding reaches $11.9 billion in 2026 according to Tracxn report",
-   "details": "India tech funding reaches $11.9 billion in 2026: Tracxn report"
-  }
- ]
+ "stage": "none"
 }
