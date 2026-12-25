@@ -1,3 +1,25 @@
 {
- "stage": "none"
+ "stage": "list",
+ "updates": [
+  {
+   "title": "Punjab Government to grant ownership rights to land occupants",
+   "details": "The Punjab Government is set to grant ownership rights to families occupying land for 20 years."
+  },
+  {
+   "title": "Punjab & Haryana High Court stays women financial assistance schemes",
+   "details": "The Punjab & Haryana High Court has stayed the AAP government's financial assistance scheme for women, specifically noting the 'Mawan Dhiyan Satkar Yojana' (also referred to as Mawan Dheeyan Satkar) and the 'Photo Pao, Inaam Jitto' / 'Video Banao, Inaam Pao' scheme, with an outlay of Rs 12,000-crore, citing financial crunch, salary dues, and government spending on publicity."
+  },
+  {
+   "title": "Punjab government to fill 2,458 BBMB vacancies after 25 years",
+   "details": "The Punjab government, as announced by Bains (Harjot Bains), has approved and will fill 2,458 BBMB vacancies after 25 years, resuming recruitment for these posts."
+  },
+  {
+   "title": "Amit Shah pledges drug-free Punjab by December 2029",
+   "details": "Amit Shah has pledged to make Punjab drug-free by December 2029."
+  },
+  {
+   "title": "SBS Nagar woman wins Rs 1 crore in Punjab Da Crorepati Scheme",
+   "details": "In the Punjab Da Crorepati Scheme, a woman from SBS Nagar won Rs 1 crore."
+  }
+ ]
 }
