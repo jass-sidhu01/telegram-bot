@@ -1,3 +1,25 @@
 {
- "stage": "none"
+ "stage": "list",
+ "updates": [
+  {
+   "title": "Punjab HC Stays Mawan Dhiyan Satkar Scheme",
+   "details": "The Punjab and Haryana High Court put a stay on the ₹9,300 crore cash transfer and monthly aid scheme for women (also referred to as the Mawan Dhiyan Satkar scheme and women's welfare/assistance scheme) by the AAP government, impacting 84 lakh women who were expecting their payment from January 1. Chief Minister Bhagwant Mann and Arvind Kejriwal stated they will approach the Supreme Court, move an ordinance, call a special Assembly session, or take every constitutional route to restore the scheme."
+  },
+  {
+   "title": "Punjab Government Approves 2,458 New BBMB Vacancies",
+   "details": "Announced by Harjot Bains, the Punjab government has approved 2,458 new vacancies in the Bhakra Beas Management Board (BBMB) after 25 years."
+  },
+  {
+   "title": "Punjab Schools Winter Vacation Schedule",
+   "details": "Punjab announced winter vacations in schools starting from December 25 due to cold wave and dense fog, with regular classes scheduled to resume on January 4 (and holidays extending till January 3, 2027, according to specific reports)."
+  },
+  {
+   "title": "Punjab Government Land Ownership Rights Policy",
+   "details": "The Punjab Government announced plans to grant ownership rights to families who have been occupying land for 20 years."
+  },
+  {
+   "title": "Congress Releases First Candidate List for Punjab Assembly Polls",
+   "details": "The Congress party released its first list of 51 candidates for the Punjab Assembly polls, which retains several sitting MLAs but excludes Punjab Congress president Pargat Singh."
+  }
+ ]
 }
