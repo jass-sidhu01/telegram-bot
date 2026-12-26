@@ -1,25 +1,3 @@
 {
- "stage": "list",
- "updates": [
-  {
-   "title": "Punjab Government Announces ₹2.60 Lakh Crore Outlay",
-   "details": "The Punjab government has announced an outlay of ₹2.60 lakh crore with a focus on welfare and development."
-  },
-  {
-   "title": "Punjab School Winter Vacation and Closures",
-   "details": "Punjab schools are set to remain closed for winter vacation starting from December 25. Additionally, schools have holidays till January 3, 2027, amid cold wave and dense fog."
-  },
-  {
-   "title": "Punjab Da Crorepati Scheme Winner",
-   "details": "Under the Punjab Da Crorepati Scheme, an SBS Nagar woman won ₹1 crore."
-  },
-  {
-   "title": "Jalandhar Government School Hair-Cutting Competition Controversy",
-   "details": "A hair-cutting competition was organised in a Punjab government school in Jalandhar, which the Akal Takht Jathedar Gargajj condemned as reflecting an anti-Sikh mindset and demanded action against the Principal."
-  },
-  {
-   "title": "NCB Arrests Punjab Police Constable for Smuggling",
-   "details": "The NCB arrested a Punjab Police constable for facilitating smuggling, drawing criticism of the Mann government by the opposition."
-  }
- ]
+ "stage": "none"
 }
