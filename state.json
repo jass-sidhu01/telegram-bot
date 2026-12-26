@@ -1,3 +1,25 @@
 {
- "stage": "none"
+ "stage": "list",
+ "updates": [
+  {
+   "title": "Punjab Government Industry Report Card and Investment",
+   "details": "The Punjab government presented its industry report card, announcing Rs 1.89 lakh crore in investment proposals received during Mann's term, which has 6.37 lakh potential jobs."
+  },
+  {
+   "title": "Punjab School Winter Vacations Announced",
+   "details": "The Punjab government announced winter vacations in all schools starting from December 25 until January 3, with schools remaining closed for winter vacation from December 25."
+  },
+  {
+   "title": "CBI Searches in Corruption Case Involving Punjab CM's OSD",
+   "details": "The CBI conducted searches at 13 locations and premises across Punjab and Haryana in a corruption case involving the Punjab Chief Minister's Officer on Special Duty (OSD)."
+  },
+  {
+   "title": "Jailed MP Amritpal Singh Granted Parole",
+   "details": "Jailed MP Amritpal Singh was granted a three-day custody parole by the court to attend Parliament and the Winter Session for the first time, starting from December 28."
+  },
+  {
+   "title": "Teghbir Singh Receives National Childrens Award",
+   "details": "7-year-old Ropar mountaineer Teghbir Singh was conferred the National Childrens Award by President Murmu."
+  }
+ ]
 }
