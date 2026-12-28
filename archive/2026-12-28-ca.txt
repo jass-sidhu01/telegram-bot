@@ -1,0 +1,49 @@
+1. India's Labour Force Participation and Unemployment Rates
+   Government data shows India's labour force participation rose to 55.5% in July-September 2026.
+   Unemployment fell to 5.1% during the same period.
+   Source: DD India
+
+2. India's Enterprise AI Market Growth Projections
+   TechGig report projects India's enterprise AI market to grow 6.5 times.
+   The market size is expected to reach $71 billion by 2030.
+   Source: TechGig
+
+3. India's EV Component Imports Milestone
+   A report highlights that India's EV component imports reached USD 7.32 billion in 2025.
+   The surge in imports poses a localisation roadblock for India's EV push.
+   Source: KNN India
+
+4. Stand-Up India Performance in Jammu and Kashmir and Ladakh
+   Jammu and Kashmir received Rs 194 Crore under the Stand-Up India scheme, with 53 loan accounts turning NPA.
+   Ladakh recorded a 2 percent rate under the same reporting metric.
+   Source: Kashmir Life
+
+5. Judicial Appointments for High Courts
+   The Centre notified the appointment of 18 new judges.
+   The appointments are for the Madhya Pradesh and Chhattisgarh High Courts.
+   Source: The Tribune
+
+MCQs
+
+1. According to government data for July-September 2026, what was India's unemployment rate?
+A) 4.5%
+B) 5.1%
+C) 6.0%
+D) 7.5%
+
+2. By which year is India's enterprise AI market projected to grow to $71 billion?
+A) 2028
+B) 2030
+C) 2032
+D) 2035
+
+3. For which two High Courts did the Centre notify the appointment of 18 new judges?
+A) Punjab and Haryana High Court
+B) Delhi and Kerala High Court
+C) Madhya Pradesh and Chhattisgarh High Court
+D) Madras and Karnataka High Court
+
+Answer Key
+1. B
+2. B
+3. C
