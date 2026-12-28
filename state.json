@@ -1,25 +1,3 @@
 {
- "stage": "list",
- "updates": [
-  {
-   "title": "Punjab's Economic and Employment Figures",
-   "details": "Punjab cites ₹1.89 trillion investment proposals and 77,149 government appointments."
-  },
-  {
-   "title": "High Court Decision on Amritpal Singh's Parole",
-   "details": "The Punjab and Haryana High Court quashed the trial court order and the High Court order granting custody parole to jailed MP Amritpal Singh to attend Parliament/Lok Sabha session. Punjab cited seven violations to get the parole quashed."
-  },
-  {
-   "title": "Punjab Employee Unions and Protests",
-   "details": "Punjab employee unions announced a statewide shutdown on January 12 over pending DA (Dearness Allowance). Additionally, Punjab Pharmacy Officers warned of an indefinite protest from December 30 over an equal pay demand."
-  },
-  {
-   "title": "High Court Rulings on Regularisation of Workers",
-   "details": "The High Court ordered the regularisation of outsourced and part-time workers' services, ruling that outsourcing cannot deny workers regularisation, and that past service is to count. The High Court also ordered the regularisation of Panchayat Samiti employees within 3 months."
-  },
-  {
-   "title": "Punjab's Welfare Schemes Status",
-   "details": "The High court stayed Punjab’s ‘Mawan-Dhiyan’ and ‘Video Banao’ schemes, citing rising debt. Meanwhile, Punjab CM Mann and Kejriwal stated the government will pursue legal options to restart and continue the women’s assistance/welfare scheme. Furthermore, Punjab's Mukh Mantri Sehat Yojana gave Rs 1,400 crore worth of free medical care."
-  }
- ]
+ "stage": "none"
 }
