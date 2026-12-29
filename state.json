@@ -1,3 +1,25 @@
 {
- "stage": "none"
+ "stage": "list",
+ "updates": [
+  {
+   "title": "Punjab Government Investment and Appointments Data",
+   "details": "Punjab cites ₹1.89 trillion investment proposals and 77,149 government appointments."
+  },
+  {
+   "title": "High Court Stays Punjab Government Schemes",
+   "details": "High Court stays implementation of two Punjab government schemes, specifically the 'Mawan-Dhiyan' and 'Video Banao' schemes, citing rising debt and a pathetic and inhumane approach regarding non-payment of pensions."
+  },
+  {
+   "title": "Heroin Seizures in Punjab Under Mann Government",
+   "details": "Punjab reports a 148% rise in heroin seizures under the Mann government since 2022."
+  },
+  {
+   "title": "Punjab Pharmacy Officers Protest Warning",
+   "details": "Punjab Pharmacy Officers warn of an indefinite protest from December 30 over their equal pay demand."
+  },
+  {
+   "title": "Education and Smart Schools in Punjab",
+   "details": "Punjab highlights smart schools in villages, government school students' success in NEET-JEE, an education push featuring Finland-trained teachers, and smart classrooms."
+  }
+ ]
 }
