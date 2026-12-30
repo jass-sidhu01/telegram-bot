@@ -1,25 +1,3 @@
 {
- "stage": "list",
- "updates": [
-  {
-   "title": "Punjab Launches 1.25 GW Grid-Connected Solar Power Tender",
-   "details": "Punjab has launched a 1.25 GW grid-connected solar power tender."
-  },
-  {
-   "title": "PSTCL LDC Recruitment 2026 Notification Out",
-   "details": "The PSTCL LDC Recruitment 2026 notification has been released for 100 posts, and online applications are invited."
-  },
-  {
-   "title": "Punjab Government's Education Report Card Highlights",
-   "details": "The Punjab government reported spending Rs 85,000 crore, upgrading 19,000 schools, raising education spending to ₹19,279 crore, and focusing on school infrastructure upgrades, modernisation, teachers' recruitment, and NEET-JEE success."
-  },
-  {
-   "title": "Punjab Submits Proposals Under Vibrant Villages Programme-II",
-   "details": "Punjab has submitted 721 project proposals for 106 villages under the Vibrant Villages Programme-II (VVP-II), as noted by MoS Home Nityanand Rai."
-  },
-  {
-   "title": "Majhi Clinic Inaugurated as Aam Aadmi Clinic Network Expands",
-   "details": "A Majhi Clinic was inaugurated by Dr Balbir Singh in Sangrur's Majhi Village as part of the Aam Aadmi Clinic network, which has crossed the 1,361 mark (with reports also mentioning 1,512 clinics opened by the Mann government along with providing 77,149 jobs)."
-  }
- ]
+ "stage": "none"
 }
